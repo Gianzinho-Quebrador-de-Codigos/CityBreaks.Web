@@ -1,0 +1,55 @@
+﻿@model List<City>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Cidades";
+    var currency = CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<section class="hero-panel mb-4">
+    <p class="eyebrow">Seu próximo destino</p>
+    <h1>Explore cidades e encontre onde ficar.</h1>
+    <p class="lead text-muted">Consulte as acomodações de cada destino ou combine filtros para encontrar sua próxima estadia.</p>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+        <a asp-page="/FilterProperties" class="btn btn-primary">Buscar propriedades</a>
+        <span class="text-muted">@Model.Count cidades · @Model.Sum(city => city.Properties.Count) acomodações disponíveis</span>
+    </div>
+</section>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <h2 class="h4 mb-0">Cidades para explorar</h2>
+    <a asp-page="/CreateProperty" class="btn btn-outline-primary">Cadastrar propriedade</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">Nenhuma cidade cadastrada.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var city in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <article class="card city-card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column p-4">
+                        <p class="eyebrow mb-2">@city.Country.CountryName</p>
+                        <h3 class="h4">@city.Name</h3>
+                        <p class="text-muted small">@city.Properties.Count acomodação(ões) disponível(is)</p>
+                        <ul class="list-unstyled flex-grow-1 mb-4">
+                            @foreach (var property in city.Properties)
+                            {
+                                <li class="property-preview">
+                                    <span>@property.Name</span>
+                                    <strong class="price">@property.PricePerNight.ToString("C", currency)<small class="text-muted fw-normal"> / noite</small></strong>
+                                </li>
+                            }
+                        </ul>
+                        <a asp-page="/CityDetails" asp-route-name="@city.Name" class="btn btn-outline-primary">Ver cidade e acomodações</a>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
+
+<p class="text-muted small mt-4">As acomodações iniciais e suas diárias são exemplos de demonstração. Valores em reais (R$).</p>
