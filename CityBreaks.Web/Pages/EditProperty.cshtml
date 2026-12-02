@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model EditPropertyModel
+@{
+    ViewData["Title"] = "Editar propriedade";
+}
+
+<h2>Editar propriedade</h2>
+
+<form method="post" asp-route-id="@Model.PropertyId">
+    <div asp-validation-summary="All" role="alert"></div>
+
+    <p>
+        <label asp-for="Input.Name"></label>
+        <input asp-for="Input.Name" maxlength="200" />
+        <span asp-validation-for="Input.Name"></span>
+    </p>
+
+    <p>
+        <label asp-for="Input.PricePerNight"></label>
+        <input asp-for="Input.PricePerNight" type="number" step="0.01" min="0.01" max="999999999.99" />
+        <span asp-validation-for="Input.PricePerNight"></span>
+    </p>
+
+    <p>
+        <label asp-for="Input.CityId"></label>
+        <select asp-for="Input.CityId" asp-items="Model.Cities">
+            <option value="">Selecione uma cidade</option>
+        </select>
+        <span asp-validation-for="Input.CityId"></span>
+    </p>
+
+    <button type="submit">Salvar alterações</button>
+    <a asp-page="/FilterProperties">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

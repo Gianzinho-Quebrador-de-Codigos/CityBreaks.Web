@@ -1,0 +1,99 @@
+@page
+@model FilterPropertiesModel
+@{
+    ViewData["Title"] = "Filtrar propriedades";
+}
+
+<h2>Filtrar propriedades</h2>
+
+<form method="get">
+    <div asp-validation-summary="All" role="alert"></div>
+
+    <p>
+        <label asp-for="MinPrice"></label>
+        <input asp-for="MinPrice" type="number" min="0" max="999999999.99" step="0.01" />
+    </p>
+    <p>
+        <label asp-for="MaxPrice"></label>
+        <input asp-for="MaxPrice" type="number" min="0" max="999999999.99" step="0.01" />
+    </p>
+    <p>
+        <label asp-for="CityName"></label>
+        <select asp-for="CityName" asp-items="Model.Cities">
+            <option value="">Todas as cidades</option>
+        </select>
+    </p>
+    <p>
+        <label asp-for="PropertyName"></label>
+        <input asp-for="PropertyName" maxlength="200" />
+    </p>
+
+    <button type="submit">Aplicar filtros</button>
+    <a asp-page="/FilterProperties">Limpar filtros</a>
+</form>
+
+<h3>Filtros aplicados:</h3>
+@if (Model.MinPrice.HasValue)
+{
+    <p>Diária mínima: R$ @Model.MinPrice.Value.ToString("F2")</p>
+}
+@if (Model.MaxPrice.HasValue)
+{
+    <p>Diária máxima: R$ @Model.MaxPrice.Value.ToString("F2")</p>
+}
+@if (!string.IsNullOrWhiteSpace(Model.CityName))
+{
+    <p>Cidade: @Model.CityName</p>
+}
+@if (!string.IsNullOrWhiteSpace(Model.PropertyName))
+{
+    <p>Nome contém: @Model.PropertyName</p>
+}
+@if (!Model.MinPrice.HasValue && !Model.MaxPrice.HasValue && string.IsNullOrWhiteSpace(Model.CityName) && string.IsNullOrWhiteSpace(Model.PropertyName))
+{
+    <p>Nenhum filtro aplicado.</p>
+}
+
+<h3>Resultados</h3>
+<p>@Model.Properties.Count resultado(s) encontrado(s).</p>
+
+@if (Model.Properties.Count == 0)
+{
+    <p>Nenhuma propriedade encontrada. Ajuste os filtros para tentar novamente.</p>
+}
+else
+{
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Cidade</th>
+                    <th>País</th>
+                    <th>Diária</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td><a asp-page="/CityDetails" asp-route-name="@property.City.Name">@property.City.Name</a></td>
+                        <td>@property.City.Country.CountryName</td>
+                        <td>R$ @property.PricePerNight.ToString("F2")</td>
+                        <td>
+                            <div class="acoes">
+                                <a asp-page="/EditProperty" asp-route-id="@property.Id">Editar</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-CityName="@Model.CityName" asp-route-PropertyName="@Model.PropertyName">
+                                    <input type="hidden" name="id" value="@property.Id" />
+                                    <button type="submit">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

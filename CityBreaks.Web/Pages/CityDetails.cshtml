@@ -1,0 +1,51 @@
+@page "{name}"
+@model CityDetailsModel
+@{
+    ViewData["Title"] = "Detalhes da cidade";
+}
+
+<h2>@Model.City.Name</h2>
+<p>País: @Model.City.Country.CountryName</p>
+<p>
+    <a asp-page="/Index">Voltar para as cidades</a> |
+    <a asp-page="/CreateProperty" asp-route-cityId="@Model.City.Id">Cadastrar propriedade nesta cidade</a>
+</p>
+
+<h3>Propriedades da cidade</h3>
+
+@if (Model.City.Properties.Count == 0)
+{
+    <p>Esta cidade ainda não possui propriedades disponíveis.</p>
+}
+else
+{
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Diária</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var property in Model.City.Properties)
+                {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td>R$ @property.PricePerNight.ToString("F2")</td>
+                        <td>
+                            <div class="acoes">
+                                <a asp-page="/EditProperty" asp-route-id="@property.Id">Editar</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-name="@Model.City.Name">
+                                    <input type="hidden" name="id" value="@property.Id" />
+                                    <button type="submit">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
