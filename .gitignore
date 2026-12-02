@@ -1,0 +1,16 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+**/DataProtection-Keys/
