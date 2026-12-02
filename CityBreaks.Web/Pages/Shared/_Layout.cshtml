@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CityBreaks</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <h1>CityBreaks</h1>
+        <nav>
+            <a asp-page="/Index">Início</a> |
+            <a asp-page="/CreateProperty">Cadastrar propriedade</a> |
+            <a asp-page="/FilterProperties">Filtrar propriedades</a>
+        </nav>
+    </header>
+
+    <hr />
+
+    <main>
+        @if (TempData["SuccessMessage"] is string message)
+        {
+            <p class="mensagem" role="status">@message</p>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer>
+        <hr />
+        <p>CityBreaks - Projeto de estudo</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
